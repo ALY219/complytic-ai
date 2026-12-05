@@ -1,0 +1,79 @@
+// Prisma schema — Complytic lead storage.
+// PostgreSQL provider; see .env.example and DEPLOYMENT.md for connection setup.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum LeadType {
+  CONTACT
+  DEMO
+  SERVICE_INQUIRY
+}
+
+enum InquiryType {
+  SECURITY_ASSESSMENT
+  IMPLEMENTATION_PILOT
+  ADVANCED_INTEGRATION
+  PRODUCTION_READINESS
+  TECHNICAL_SUPPORT
+  WORKSHOP
+  OSS_TECHNICAL_QUESTION
+  GENERAL
+}
+
+/// Contact, demo and service-inquiry submissions.
+model Lead {
+  id                  String      @id @default(cuid())
+  type                LeadType
+  inquiryType         InquiryType?
+  name                String
+  email               String
+  company             String?
+  jobTitle            String?
+  website             String?
+  message             String
+  useCase             String?
+  databaseEnvironment String?
+  timeline            String?
+  challenges          String?
+  additionalInfo      String?
+  consent             Boolean
+  /// SHA-256 of the client IP — pseudonymised, never the raw address.
+  ipHash              String?
+  userAgent           String?
+  /// Short public reference shown to the submitter.
+  refCode             String      @unique
+  createdAt           DateTime    @default(now())
+
+  @@index([createdAt])
+  @@index([email])
+}
+
+/// Footer newsletter subscriptions.
+model NewsletterSubscriber {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  ipHash    String?
+  createdAt DateTime @default(now())
+}
+
+/// Complytic Cloud early-access interest list.
+model WaitlistEntry {
+  id        String   @id @default(cuid())
+  email     String
+  company   String?
+  consent   Boolean
+  ipHash    String?
+  userAgent String?
+  refCode   String   @unique
+  createdAt DateTime @default(now())
+
+  @@index([email])
+}

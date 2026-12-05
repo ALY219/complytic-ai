@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+
+# Next.js build output
+.next/
+out/
+
+# Prisma
+.prisma/
+
+# Environment — never commit real credentials
+.env
+.env.local
+.env*.local
+!.env.example
+
+# Local e2e test artifacts
+.pgdata-test/
+logs/
+
+# OS / editor
+.DS_Store
+*.tsbuildinfo
+npm-debug.log*
+
+# Local backups and generated reports
+*.before-*
+npm-audit-report.json
+.vscode/
